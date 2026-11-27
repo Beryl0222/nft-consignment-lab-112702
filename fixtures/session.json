@@ -42,6 +42,12 @@
     ],
     "fees": {
       "platformBps": 200
+    },
+    "verificationKeys": {
+      "S1": "302a300506032b6570032100db2b7796bd66d5e39a82999154d4a6a96414be023ff4fad5cf1dd10f5ce41173",
+      "S2": "302a300506032b6570032100e94377d20282a401f4ec5a200b9c7549f57b706b027211e010c393f09c9d8a59",
+      "B1": "302a300506032b6570032100009ac43fc5873817761d3f32b8c9ae0b6edc5444885b99b64dd14dee3897b886",
+      "B2": "302a300506032b65700321004461b105fcd0306711572805e6c97f4aa4f7ad82ca50e5f16a5b15af3e74001a"
     }
   },
   "events": [
@@ -58,7 +64,27 @@
         "quantity": "8",
         "unitPrice": "1000",
         "minNet": "900",
-        "royaltyCapBps": 700
+        "royaltyCapBps": 700,
+        "authorization": {
+          "envelope": {
+            "domain": {
+              "chainId": 31337,
+              "protocol": "nft-consignment",
+              "actor": "S1"
+            },
+            "message": {
+              "id": "L1",
+              "seller": "S1",
+              "collection": "COL1",
+              "tokenId": "7",
+              "quantity": "8",
+              "unitPrice": "1000",
+              "minNet": "900",
+              "royaltyCapBps": 700
+            }
+          },
+          "signature": "fc52b99d0a109fddf967495be766fc603caf790b48a6d404bd70bfcb0c7f31928cb6b8a023e433140c5aac84d675858a8b02cc559fc13703fe2e3371d003d802"
+        }
       }
     },
     {
@@ -74,7 +100,27 @@
         "quantity": "1",
         "unitPrice": "5000",
         "minNet": "4400",
-        "royaltyCapBps": 1000
+        "royaltyCapBps": 1000,
+        "authorization": {
+          "envelope": {
+            "domain": {
+              "chainId": 31337,
+              "protocol": "nft-consignment",
+              "actor": "S2"
+            },
+            "message": {
+              "id": "L2",
+              "seller": "S2",
+              "collection": "COL2",
+              "tokenId": "7",
+              "quantity": "1",
+              "unitPrice": "5000",
+              "minNet": "4400",
+              "royaltyCapBps": 1000
+            }
+          },
+          "signature": "e855e355346f6ca8ebe78b0d7376ec79c39bd5a05b094bed75c3e577dadb35d2a6f66bddbe9adb23ad1a2bfd8012159894e69de005bbbd1cddd8dae1f1859501"
+        }
       }
     },
     {
@@ -95,7 +141,32 @@
             "units": "1"
           }
         ],
-        "allOrNone": true
+        "allOrNone": true,
+        "authorization": {
+          "envelope": {
+            "domain": {
+              "chainId": 31337,
+              "protocol": "nft-consignment",
+              "actor": "B1"
+            },
+            "message": {
+              "id": "P1",
+              "buyer": "B1",
+              "items": [
+                {
+                  "listing": "L1",
+                  "units": "6"
+                },
+                {
+                  "listing": "L2",
+                  "units": "1"
+                }
+              ],
+              "allOrNone": true
+            }
+          },
+          "signature": "bd7122f28a12bd6c91a1857b1e4ee71e853b3385c482b850d81248d13fc10c102698fb0d4ba343538174844c1e33f1f2f1f48ea64af1cb1bb39d4a926f086d06"
+        }
       }
     },
     {
@@ -105,7 +176,7 @@
       "type": "royalty_change",
       "payload": {
         "collection": "COL1",
-        "bps": 900
+        "bps": 600
       }
     },
     {
@@ -122,7 +193,28 @@
             "units": "4"
           }
         ],
-        "allOrNone": false
+        "allOrNone": false,
+        "authorization": {
+          "envelope": {
+            "domain": {
+              "chainId": 31337,
+              "protocol": "nft-consignment",
+              "actor": "B2"
+            },
+            "message": {
+              "id": "P2",
+              "buyer": "B2",
+              "items": [
+                {
+                  "listing": "L1",
+                  "units": "4"
+                }
+              ],
+              "allOrNone": false
+            }
+          },
+          "signature": "d7499e1d265b73772695ae50a1cb92e755f1dc352932139d8a5a3f372585b06396a886d8c63142fd1faec530bd4845600c6172d0e1885b2ddccdbd2a0c80e00f"
+        }
       }
     },
     {
@@ -157,7 +249,7 @@
       "type": "royalty_payment",
       "payload": {
         "purchase": "P2",
-        "amount": "180",
+        "amount": "120",
         "status": "sent"
       }
     },
