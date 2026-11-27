@@ -1,0 +1,174 @@
+{
+  "synthetic": true,
+  "schemaVersion": 1,
+  "entities": {
+    "collections": [
+      {
+        "id": "COL1",
+        "standard": "ERC1155",
+        "chainId": 31337,
+        "royaltyBps": 500
+      },
+      {
+        "id": "COL2",
+        "standard": "ERC721",
+        "chainId": 31337,
+        "royaltyBps": 800
+      }
+    ],
+    "inventory": [
+      {
+        "seller": "S1",
+        "collection": "COL1",
+        "tokenId": "7",
+        "units": "10"
+      },
+      {
+        "seller": "S2",
+        "collection": "COL2",
+        "tokenId": "7",
+        "units": "1"
+      }
+    ],
+    "buyers": [
+      {
+        "id": "B1",
+        "cash": "20000"
+      },
+      {
+        "id": "B2",
+        "cash": "10000"
+      }
+    ],
+    "fees": {
+      "platformBps": 200
+    }
+  },
+  "events": [
+    {
+      "id": "e001",
+      "sequence": 1,
+      "observedAt": "2026-11-27T00:00:01+00:00",
+      "type": "listing",
+      "payload": {
+        "id": "L1",
+        "seller": "S1",
+        "collection": "COL1",
+        "tokenId": "7",
+        "quantity": "8",
+        "unitPrice": "1000",
+        "minNet": "900",
+        "royaltyCapBps": 700
+      }
+    },
+    {
+      "id": "e002",
+      "sequence": 2,
+      "observedAt": "2026-11-27T00:00:02+00:00",
+      "type": "listing",
+      "payload": {
+        "id": "L2",
+        "seller": "S2",
+        "collection": "COL2",
+        "tokenId": "7",
+        "quantity": "1",
+        "unitPrice": "5000",
+        "minNet": "4400",
+        "royaltyCapBps": 1000
+      }
+    },
+    {
+      "id": "e003",
+      "sequence": 3,
+      "observedAt": "2026-11-27T00:00:03+00:00",
+      "type": "purchase",
+      "payload": {
+        "id": "P1",
+        "buyer": "B1",
+        "items": [
+          {
+            "listing": "L1",
+            "units": "6"
+          },
+          {
+            "listing": "L2",
+            "units": "1"
+          }
+        ],
+        "allOrNone": true
+      }
+    },
+    {
+      "id": "e004",
+      "sequence": 4,
+      "observedAt": "2026-11-27T00:00:04+00:00",
+      "type": "royalty_change",
+      "payload": {
+        "collection": "COL1",
+        "bps": 600
+      }
+    },
+    {
+      "id": "e005",
+      "sequence": 5,
+      "observedAt": "2026-11-27T00:00:05+00:00",
+      "type": "purchase",
+      "payload": {
+        "id": "P2",
+        "buyer": "B2",
+        "items": [
+          {
+            "listing": "L1",
+            "units": "4"
+          }
+        ],
+        "allOrNone": false
+      }
+    },
+    {
+      "id": "e006",
+      "sequence": 6,
+      "observedAt": "2026-11-27T00:00:06+00:00",
+      "type": "inventory_change",
+      "payload": {
+        "seller": "S2",
+        "collection": "COL2",
+        "tokenId": "7",
+        "units": "0"
+      }
+    },
+    {
+      "id": "e007",
+      "sequence": 7,
+      "observedAt": "2026-11-27T00:00:07+00:00",
+      "type": "settlement",
+      "payload": {
+        "purchase": "P2",
+        "listing": "L1",
+        "units": "2",
+        "paid": "2000",
+        "block": "H1"
+      }
+    },
+    {
+      "id": "e008",
+      "sequence": 8,
+      "observedAt": "2026-11-27T00:00:08+00:00",
+      "type": "royalty_payment",
+      "payload": {
+        "purchase": "P2",
+        "amount": "180",
+        "status": "sent"
+      }
+    },
+    {
+      "id": "e009",
+      "sequence": 9,
+      "observedAt": "2026-11-27T00:00:09+00:00",
+      "type": "disconnect",
+      "payload": {
+        "block": "H1"
+      }
+    }
+  ]
+}
